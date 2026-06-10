@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRUD App</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            padding:20px;
+        }
+
+        .profile-box{
+            display:flex;
+            align-items:center;
+            gap:20px;
+            margin-bottom:30px;
+            border:1px solid #ddd;
+            padding:15px;
+            border-radius:10px;
+        }
+
+        .profile-photo{
+            width:120px;
+            height:120px;
+            border-radius:50%;
+            object-fit:cover;
+            border:3px solid black;
+        }
+
+        .profile-info h2{
+            margin:0;
+            margin-bottom:10px;
+        }
+
+        .profile-info form{
+            margin-bottom:10px;
+        }
+
+        input{
+            width:250px;
+            padding:10px;
+            margin:5px;
+        }
+
+        button{
+            padding:10px 15px;
+            cursor:pointer;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        th,td{
+            border:1px solid black;
+            padding:10px;
+            text-align:left;
+        }
+
+        a{
+            text-decoration:none;
+            margin-right:10px;
+        }
+
+        .crud-form{
+            margin-top:20px;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- PROFILE SECTION -->
+
+<div class="profile-box">
+
+    <!-- Profile Image -->
+
+    <img
+        src="<%= photo %>"
+        alt="Profile Photo"
+        class="profile-photo"
+    >
+
+    <div class="profile-info">
+
+        <h2>
+            Welcome, <%= email %>
+        </h2>
+
+        <!-- ADD / EDIT PICTURE -->
+
+        <form
+            action="/profile/upload"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <input
+                type="file"
+                name="photo"
+                accept="image/*"
+                required
+            >
+
+            <button type="submit">
+                Add / Edit Picture
+            </button>
+
+        </form>
+
+        <!-- REMOVE PICTURE -->
+
+        <a href="/profile/remove">
+            <button>
+                Remove Picture
+            </button>
+        </a>
+
+        <!-- LOGOUT -->
+
+        <a href="/logout">
+            <button>
+                Logout
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+<hr>
+
+<!-- CRUD FORM -->
+
+<h1>User CRUD Application</h1>
+
+<form
+    action="/add"
+    method="POST"
+    class="crud-form"
+>
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Enter Name"
+        required
+    >
+
+    <input
+        type="number"
+        name="age"
+        placeholder="Enter Age"
+        required
+    >
+
+    <input
+        type="text"
+        name="description"
+        placeholder="Enter Description"
+        required
+    >
+
+    <button type="submit">
+        Add User
+    </button>
+
+</form>
+
+<!-- USER TABLE -->
+
+<table>
+
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Description</th>
+        <th>Action</th>
+    </tr>
+
+    <% users.forEach(user => { %>
+
+        <tr>
+
+            <td>
+                <%= user.name %>
+            </td>
+
+            <td>
+                <%= user.age %>
+            </td>
+
+            <td>
+                <%= user.description %>
+            </td>
+
+            <td>
+
+                <a href="/edit/<%= user._id %>">
+                    Edit
+                </a>
+
+                <a href="/delete/<%= user._id %>">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+    <% }) %>
+
+</table>
+
+</body>
+</html>
